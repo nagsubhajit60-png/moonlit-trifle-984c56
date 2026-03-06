@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Story Written in Stars ✨ | Subhajit & Sampurna</title>
+    <meta name="description" content="A romantic surprise for Sampurna, made with love by Subhajit.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://our-forever-story.netlify.app/">
+    <meta property="og:title" content="A Story Written in Stars ✨">
+    <meta property="og:description"
+        content="Sampurna, this is our story. Walk with me through our most beautiful moments.">
+    <meta property="og:image" content="images/couple-portrait-2.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="A Story Written in Stars ✨">
+    <meta property="twitter:description"
+        content="Sampurna, this is our story. Walk with me through our most beautiful moments.">
+    <meta property="twitter:image" content="images/couple-portrait-2.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-heart">❤</div>
+            <p>Loading magic...</p>
+        </div>
+    </div>
+
+    <!-- ==================== PASSWORD SCREEN ==================== -->
+    <div id="password-screen">
+        <!-- Golden Particles Canvas -->
+        <canvas id="particles-canvas"></canvas>
+
+        <!-- Floating Rose Petals (password screen) -->
+        <div id="petals-lock"></div>
+
+        <div class="lock-container" id="lock-container">
+            <!-- Heart Lock SVG -->
+            <div class="heart-lock" id="heart-lock">
+                <svg viewBox="0 0 120 120" class="heart-svg" id="heart-svg">
+                    <!-- Lock body -->
+                    <rect x="30" y="58" width="60" height="45" rx="8" class="lock-body" />
+                    <!-- Lock shackle -->
+                    <path d="M40 58 V42 Q40 25 60 25 Q80 25 80 42 V58" fill="none" class="lock-shackle"
+                        id="lock-shackle" />
+                    <!-- Keyhole -->
+                    <circle cx="60" cy="76" r="6" class="keyhole" />
+                    <rect x="57" y="76" width="6" height="12" rx="2" class="keyhole" />
+                    <!-- Heart shape behind lock -->
+                    <path d="M60 100 Q60 100 30 70 Q10 50 30 30 Q50 15 60 35 Q70 15 90 30 Q110 50 90 70 Z"
+                        class="heart-outline" opacity="0.15" />
+                </svg>
+                <div class="lock-glow"></div>
+            </div>
+
+            <p class="lock-message">
+                <span class="name-highlight">Sampurna,</span><br>
+                <span class="sub-message">I made something special for you.</span>
+            </p>
+
+            <div class="input-wrapper">
+                <input type="text" id="password-input" placeholder="Enter the nickname I call you..." autocomplete="off"
+                    spellcheck="false">
+                <div class="input-glow"></div>
+            </div>
+
+            <p class="hint-text">Hint: The name I call you when I miss you ❤️</p>
+
+            <button id="unlock-btn" class="unlock-btn">
+                <span class="btn-text">Unlock Our Story</span>
+                <span class="btn-shimmer"></span>
+            </button>
+
+            <p class="error-message" id="error-message">
+                Hmm… that's not the name I whisper when I think of you.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== UNLOCK ANIMATION OVERLAY ==================== -->
+    <div id="unlock-overlay" class="hidden">
+        <canvas id="burst-canvas"></canvas>
+        <div id="unlock-petals"></div>
+        <div class="unlock-messages">
+            <h1 class="welcome-msg" id="welcome-msg">Welcome, Sampurna.</h1>
+            <p class="story-msg" id="story-msg">This story is only for you.</p>
+        </div>
+        <!-- Cinematic Music Message -->
+        <div id="music-message" class="hidden">
+            <p>For Sampurna ❤️</p>
+            <span>Every love story deserves a song.</span>
+        </div>
+    </div>
+
+    <!-- ==================== CINEMATIC NAME REVEAL ==================== -->
+    <div id="name-reveal-overlay" class="hidden">
+        <div class="name-reveal-content">
+            <div class="name-letters" id="name-letters">
+                <span>S</span>
+                <span>A</span>
+                <span>M</span>
+                <span>P</span>
+                <span>U</span>
+                <span>R</span>
+                <span>N</span>
+                <span>A</span>
+            </div>
+            <div class="name-reveal-subtext" id="name-reveal-subtext">
+                <p>You make my world complete.</p>
+                <span class="reveal-signature">— Subhajit</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== WEDDING ALBUM ==================== -->
+    <div id="album-page" class="hidden">
+        <canvas id="album-particles"></canvas>
+        <div id="album-petals"></div>
+
+        <!-- Floating Words Container -->
+        <div id="floating-words-container"></div>
+
+        <!-- Sparkle Canvas -->
+        <canvas id="sparkle-canvas"></canvas>
+
+        <!-- Navigation -->
+        <nav class="album-nav" id="album-nav">
+            <div class="nav-brand">S & S</div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#timeline">Moments</a>
+                <a href="#footer">Forever</a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Nav -->
+        <div class="mobile-nav hidden" id="mobile-nav">
+            <a href="#hero">Home</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#timeline">Moments</a>
+            <a href="#footer">Forever</a>
+        </div>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-img-wrapper">
+                <img src="images/couple-portrait-2.jpg" alt="Subhajit and Sampurna" class="hero-bg-img">
+            </div>
+            <div class="hero-content">
+                <p class="hero-pretext">A Love Story</p>
+                <h1 class="hero-title">Subhajit <span class="amp">&</span> Sampurna</h1>
+                <div class="hero-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">♥</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="hero-subtitle">Two souls, one beautiful journey</p>
+                <a href="#gallery" class="hero-cta">View Our Moments ↓</a>
+                <p class="secret-line">Our story began with a simple moment… but the most <span
+                        id="secret-trigger">beautiful chapter</span> is still hidden.</p>
+            </div>
+        </section>
+
+        <!-- ==================== PARENTS BLESSINGS ==================== -->
+        <section id="parents-blessings" class="parents-blessings-section">
+            <div class="section-header">
+                <p class="section-pretext">With Love &amp; Gratitude</p>
+                <h2 class="section-title">Parents Blessings</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+                <p class="parents-subtitle">"With the love and blessings of our parents, our new journey begins."</p>
+            </div>
+
+            <!-- Family Photo Slider -->
+            <div class="parents-slider-wrapper">
+                <button class="slider-arrow slider-prev" id="slider-prev" aria-label="Previous">&#10094;</button>
+                <div class="parents-slider" id="parents-slider">
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.22 AM.jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.22 AM (1).jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM.jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM (1).jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM (2).jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.52.23 AM.jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                    <div class="parents-slide">
+                        <div class="parents-frame">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.56.30 AM.jpeg"
+                                alt="Family Blessing Moment" loading="lazy">
+                            <div class="frame-glow"></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" id="slider-next" aria-label="Next">&#10095;</button>
+                <!-- Slider Dots -->
+                <div class="slider-dots" id="slider-dots"></div>
+            </div>
+
+            <!-- Family Tree of Love -->
+            <div class="family-tree-wrapper" id="family-tree-wrapper">
+                <div class="tree-title">
+                    <span class="tree-title-text">Family Tree of Love</span>
+                </div>
+
+                <!-- SVG + Photos locked inside a correctly-proportioned viewport -->
+                <div class="tree-viewport">
+                    <!-- SVG Tree -->
+                    <svg class="tree-svg" id="tree-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+                        <!-- Trunk -->
+                        <path id="tree-trunk" class="tree-trunk-path" d="M400 490 Q395 420 400 360" />
+                        <!-- Main branches -->
+                        <path id="branch-left-1" class="tree-branch-path" d="M400 360 Q340 320 260 290" />
+                        <path id="branch-right-1" class="tree-branch-path" d="M400 360 Q460 320 540 290" />
+                        <path id="branch-left-2" class="tree-branch-path" d="M400 380 Q330 330 220 310" />
+                        <path id="branch-right-2" class="tree-branch-path" d="M400 380 Q470 330 580 310" />
+                        <path id="branch-top" class="tree-branch-path" d="M400 360 Q400 300 400 240" />
+                        <!-- Sub-branches -->
+                        <path class="tree-branch-path tree-sub-branch" d="M260 290 Q230 260 200 240" />
+                        <path class="tree-branch-path tree-sub-branch" d="M540 290 Q570 260 600 240" />
+                        <path class="tree-branch-path tree-sub-branch" d="M400 240 Q370 210 350 190" />
+                        <path class="tree-branch-path tree-sub-branch" d="M400 240 Q430 210 450 190" />
+                        <!-- Leaf clusters — positions used for photo node alignment below -->
+                        <circle class="tree-leaf" cx="200" cy="235" r="32" /><!-- left:25%  top:47% -->
+                        <circle class="tree-leaf" cx="600" cy="235" r="32" /><!-- left:75%  top:47% -->
+                        <circle class="tree-leaf" cx="350" cy="185" r="28" /><!-- left:43.75% top:37% -->
+                        <circle class="tree-leaf" cx="450" cy="185" r="28" /><!-- left:56.25% top:37% -->
+                        <circle class="tree-leaf" cx="220" cy="305" r="26" /><!-- left:27.5% top:61% -->
+                        <circle class="tree-leaf" cx="580" cy="305" r="26" /><!-- left:72.5% top:61% -->
+                        <circle class="tree-leaf" cx="400" cy="150" r="30" /><!-- left:50%  top:30% -->
+                    </svg>
+
+                    <!-- Photo nodes — % positions match leaf cx/800, cy/500 exactly -->
+                    <div class="tree-photo-nodes" id="tree-photo-nodes">
+                        <!-- cx=200 cy=235 → 25%, 47% -->
+                        <div class="tree-node" style="left:25%;top:47%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.22 AM.jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=600 cy=235 → 75%, 47% -->
+                        <div class="tree-node" style="left:75%;top:47%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.22 AM (1).jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=350 cy=185 → 43.75%, 37% -->
+                        <div class="tree-node" style="left:43.75%;top:37%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM.jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=450 cy=185 → 56.25%, 37% -->
+                        <div class="tree-node" style="left:56.25%;top:37%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM (1).jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=400 cy=150 → 50%, 30% -->
+                        <div class="tree-node" style="left:50%;top:30%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.51.23 AM (2).jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=220 cy=305 → 27.5%, 61% -->
+                        <div class="tree-node" style="left:27.5%;top:61%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.52.23 AM.jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                        <!-- cx=580 cy=305 → 72.5%, 61% -->
+                        <div class="tree-node" style="left:72.5%;top:61%" data-caption="Our greatest blessings."
+                            onclick="treeNodeClick(this)">
+                            <img src="parents/WhatsApp Image 2026-03-07 at 12.56.30 AM.jpeg" alt="Parent Blessing">
+                            <div class="node-glow"></div>
+                        </div>
+                    </div>
+
+                    <!-- Node Caption Tooltip -->
+                    <div class="node-caption-tooltip hidden" id="node-caption-tooltip">Our greatest blessings. ✨</div>
+                </div>
+
+                <!-- Romantic Captions -->
+                <div class="tree-captions" id="tree-captions">
+                    <p class="tree-caption" data-index="0">"Their love built the roots."</p>
+                    <p class="tree-caption" data-index="1">"Their blessings guide our journey."</p>
+                    <p class="tree-caption" data-index="2">"Our love grows like branches reaching the sky."</p>
+                    <p class="tree-caption" data-index="3">"Two families, one beautiful beginning."</p>
+                    <p class="tree-caption" data-index="4">"With their blessings, our forever begins."</p>
+                </div>
+
+                <!-- Floating golden particles for this section -->
+                <canvas class="tree-particles-canvas" id="tree-particles-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <div class="section-header">
+                <p class="section-pretext">Captured Forever</p>
+                <h2 class="section-title">Our Wedding Album</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item gi-large" data-caption="Shubho Drishti — The First Gaze of Forever">
+                    <img src="images/shubho-drishti.jpg" alt="Shubho Drishti Moment" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Shubho Drishti</p>
+                        <span>The First Gaze of Forever</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-caption="Mala Badal — Exchanging Garlands, Exchanging Hearts">
+                    <img src="images/mala-badal.jpg" alt="Mala Badal Ritual" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Mala Badal</p>
+                        <span>Exchanging Hearts</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-caption="Sindoor Daan — Sealing Our Bond in Red">
+                    <img src="images/sindoor-daan.jpg" alt="Sindoor Daan Ceremony" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Sindoor Daan</p>
+                        <span>Sealed in Red</span>
+                    </div>
+                </div>
+                <div class="gallery-item gi-large"
+                    data-caption="Agni Parikrama — Walking Together Around the Sacred Fire">
+                    <img src="images/sacred-fire.jpg" alt="Sacred Fire Ceremony" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Agni Parikrama</p>
+                        <span>Around the Sacred Fire</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-caption="Together — A Portrait of Love">
+                    <img src="images/couple-portrait-1.jpg" alt="Couple Portrait" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Together</p>
+                        <span>A Portrait of Love</span>
+                    </div>
+                </div>
+                <div class="gallery-item gi-polaroid" data-caption="Golden Hour — Lost in Each Other">
+                    <img src="images/couple-portrait-2.jpg" alt="Couple Portrait Golden Hour" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Golden Hour</p>
+                        <span>Lost in Each Other</span>
+                    </div>
+                </div>
+                <div class="gallery-item gi-collage">
+                    <div class="collage-item">
+                        <img src="images/shubho-drishti.jpg" alt="Collage Photo 1">
+                    </div>
+                    <div class="collage-item">
+                        <img src="images/mala-badal.jpg" alt="Collage Photo 2">
+                    </div>
+                    <div class="collage-item">
+                        <img src="images/sindoor-daan.jpg" alt="Collage Photo 3">
+                    </div>
+                    <div class="collage-item">
+                        <img src="images/sacred-fire.jpg" alt="Collage Photo 4">
+                    </div>
+                </div>
+                <div class="gallery-item gi-polaroid" data-caption="Romance on Wheels — Just You and Me">
+                    <img src="images/bike-romantic.jpg" alt="Romantic Bike Photo" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Romance on Wheels</p>
+                        <span>Just You and Me</span>
+                    </div>
+                </div>
+                <div class="gallery-item gi-large" data-caption="Sparkler Magic — Lifting You to the Stars">
+                    <img src="images/sparkler-lift.jpg" alt="Sparkler Lift" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Sparkler Magic</p>
+                        <span>Lifting You to the Stars</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-caption="Temple Embrace — Blessed by the Divine">
+                    <img src="images/temple-embrace.jpg" alt="Temple Embrace" loading="lazy">
+                    <div class="gallery-overlay">
+                        <p>Temple Embrace</p>
+                        <span>Blessed by the Divine</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Stars Section (Interactive) -->
+        <section id="memory-stars" class="stars-section">
+            <div class="section-header">
+                <p class="section-pretext">A Sky Full of Us</p>
+                <h2 class="section-title">Memory Stars</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">★</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            <div class="stars-container" id="stars-container">
+                <canvas id="stars-canvas"></canvas>
+                <p class="stars-hint">Click a star to reveal a memory... ✨</p>
+            </div>
+
+            <!-- Star Memory Modal -->
+            <div id="star-modal" class="star-modal hidden">
+                <div class="star-modal-content">
+                    <div class="modal-body-star">
+                        <button class="modal-close-inner" id="modal-close-star">&times;</button>
+                        <img id="modal-img-star" src="" alt="Memory">
+                        <p id="modal-caption-star"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox hidden">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <button class="lightbox-prev" id="lightbox-prev">&#10094;</button>
+            <button class="lightbox-next" id="lightbox-next">&#10095;</button>
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="">
+                <p id="lightbox-caption" class="lightbox-caption"></p>
+            </div>
+        </div>
+
+        <!-- Timeline / Moments Section -->
+        <section id="timeline" class="timeline-section">
+            <div class="section-header">
+                <p class="section-pretext">Our Sacred Moments</p>
+                <h2 class="section-title">The Wedding Story</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">✦</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item tl-left">
+                    <div class="tl-content">
+                        <div class="tl-icon">👁️</div>
+                        <h3>Shubho Drishti</h3>
+                        <p>The first sacred gaze — when our eyes met through the betel leaves, the world stood still.
+                            That one look held a thousand promises.</p>
+                    </div>
+                </div>
+                <div class="timeline-item tl-right">
+                    <div class="tl-content">
+                        <div class="tl-icon">💐</div>
+                        <h3>Mala Badal</h3>
+                        <p>Garlands exchanged, hearts intertwined. With every petal, we chose each other — not just for
+                            today, but for every lifetime to come.</p>
+                    </div>
+                </div>
+                <div class="timeline-item tl-left">
+                    <div class="tl-content">
+                        <div class="tl-icon">🔥</div>
+                        <h3>Agni Parikrama</h3>
+                        <p>Seven rounds around the sacred fire, seven vows whispered — each step a promise, each flame a
+                            witness to our eternal bond.</p>
+                    </div>
+                </div>
+                <div class="timeline-item tl-right">
+                    <div class="tl-content">
+                        <div class="tl-icon">❤️</div>
+                        <h3>Sindoor Daan</h3>
+                        <p>The vermillion touched your forehead, and in that moment, you became my forever. The most
+                            sacred seal of our love story.</p>
+                    </div>
+                </div>
+                <div class="timeline-item tl-left">
+                    <div class="tl-content">
+                        <div class="tl-icon">🏍️</div>
+                        <h3>The Grand Exit</h3>
+                        <p>And then we rode off into our forever — together on the Ronin, sparklers blazing, the world
+                            celebrating our love.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Things I Love Section -->
+        <section id="reasons" class="reasons-section">
+            <div class="section-header">
+                <p class="section-pretext">Why You Are My Everything</p>
+                <h2 class="section-title">Things I Love About You</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">♥</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            <div id="reasons-container" class="reasons-container">
+                <!-- Reasons will be injected by JS -->
+            </div>
+        </section>
+
+        <!-- Future Dreams Section -->
+        <section id="future" class="future-section">
+            <div class="section-header">
+                <p class="section-pretext">Our Next Chapters</p>
+                <h2 class="section-title">Our Future</h2>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-heart">∞</span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+            <div class="future-content" id="future-content">
+                <p class="future-line">More laughter.</p>
+                <p class="future-line">More adventures.</p>
+                <p class="future-line">More memories.</p>
+                <p class="future-line">More us.</p>
+                <h3 class="future-end">Forever, if you choose it.</h3>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section id="love-letter" class="letter-section">
+            <div class="letter-card">
+                <p class="letter-pretext">A Letter From My Heart</p>
+                <h2 class="letter-title">Dear Sampurna,</h2>
+                <div class="letter-body">
+                    <p>From the moment I saw you, I knew my life was about to change forever. You are not just my wife —
+                        you are my best friend, my soulmate, and the most beautiful chapter of my life.</p>
+                    <p>Every photo here holds a universe of emotions — the way you looked at me during Shubho Drishti,
+                        the way your hands trembled during the mala badal, the way the firelight danced in your eyes
+                        during the parikrama.</p>
+                    <p>This website is my small way of capturing what words can never fully express — that you,
+                        Sampurna, complete me in every sense of the word.</p>
+                    <p class="letter-sign">Forever yours,<br><span class="letter-name">Subhajit</span></p>
+                </div>
+            </div>
+
+            <!-- Final Surprise Button -->
+            <div class="final-cta-container">
+                <button id="final-surprise-btn" class="final-surprise-btn">
+                    <span>A Final Surprise... ✨</span>
+                </button>
+            </div>
+
+            <!-- Hidden Love Note Heart -->
+            <div id="hidden-note-heart" class="hidden-note-heart" title="A tiny secret...">❤</div>
+
+            <!-- Love Note Popup -->
+            <div id="love-note-popup" class="love-note-popup hidden">
+                <p>Sampurna…<br>If you found this little secret, it means you looked carefully.<br>Just like you look
+                    carefully after my heart.</p>
+            </div>
+        </section>
+
+        <!-- Love Meter Section -->
+        <section id="love-meter-section" class="love-meter-section">
+            <div class="meter-container">
+                <div class="meter-row" data-label="Respect">
+                    <div class="meter-bar">
+                        <div class="meter-fill"></div>
+                    </div>
+                    <span class="meter-val">0%</span>
+                </div>
+                <div class="meter-row" data-label="Trust">
+                    <div class="meter-bar">
+                        <div class="meter-fill"></div>
+                    </div>
+                    <span class="meter-val">0%</span>
+                </div>
+                <div class="meter-row" data-label="Care">
+                    <div class="meter-bar">
+                        <div class="meter-fill"></div>
+                    </div>
+                    <span class="meter-val">0%</span>
+                </div>
+                <div class="meter-row data-love" data-label="Love">
+                    <div class="meter-bar">
+                        <div class="meter-fill"></div>
+                    </div>
+                    <span class="meter-val">0%</span>
+                </div>
+                <div id="meter-final-msg" class="meter-final-msg">"My heart is permanently yours."</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="footer" class="album-footer">
+            <div class="footer-hearts">♥ ♥ ♥</div>
+            <h2 class="footer-title">Subhajit & Sampurna</h2>
+            <p class="footer-subtitle">Forever and always.</p>
+            <p class="footer-note">Made with all my love 💕</p>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">© 2026 · A love story by Subhajit</p>
+            <div class="tc-trigger-wrap">
+                <span id="tc-trigger" class="tc-trigger-btn">✦ Open Our Time Capsule ✦</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== CINEMATIC PROPOSAL SCENE ==================== -->
+    <div id="proposal-scene" class="hidden">
+        <canvas id="proposal-particles"></canvas>
+        <div id="proposal-hearts"></div>
+
+        <div class="proposal-content">
+            <div class="staged-text" id="prop-text-1">Sampurna…</div>
+            <div class="staged-text" id="prop-text-2">Every love story has a moment that changes everything.</div>
+            <div class="staged-text" id="prop-text-3">And this is ours.</div>
+
+            <div class="ring-reveal" id="ring-reveal">
+                <div class="ring-glow"></div>
+                <img src="images/engagement-ring.png" alt="Engagement Ring" class="ring-img">
+            </div>
+
+            <div class="proposal-question" id="proposal-question">
+                Will you continue this story with me forever?
+            </div>
+
+            <div class="proposal-buttons" id="proposal-buttons">
+                <button class="prop-btn yes-btn" id="yes-btn">Yes ❤️</button>
+                <button class="prop-btn always-btn" id="always-btn">Always</button>
+            </div>
+
+            <div class="final-dedication" id="final-dedication">
+                With all my love,<br>
+                <span>Subhajit ❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element (romantic music) -->
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="audio/janam-janam.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Love Button Song -->
+    <audio id="loveSong" preload="none">
+        <source src="audio/i-love-you.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Voice Message Button -->
+    <button id="voice-btn" class="voice-btn hidden" title="A Message From Subhajit">
+        <span class="voice-icon">🎤</span>
+    </button>
+
+    <!-- Secret Dot Trigger -->
+    <div id="secret-dot" class="secret-dot hidden" title="A Secret Message for You">
+        <div class="dot-heart">💔</div>
+        <div class="dot-glow"></div>
+    </div>
+
+    <!-- Secret Overlay -->
+    <div id="secret-overlay" class="secret-overlay hidden">
+        <div id="secret-particles"></div>
+        <div class="secret-content">
+            <h2 class="secret-main-text" id="secret-text"></h2>
+            <p class="secret-signature" id="secret-sig"></p>
+        </div>
+    </div>
+
+    <!-- Love Music Control -->
+    <button id="love-music-trigger" class="secret-music-btn hidden">
+        <span class="music-icon">💔</span>
+        <span class="btn-text">I Love You</span>
+    </button>
+
+    <!-- Floating Background Music Toggle -->
+    <button id="bg-music-toggle" class="bg-music-fab" title="Pause/Play Background Music">
+        <span class="fab-icon">🎵</span>
+    </button>
+
+    <!-- Heart Song Button -->
+    <button id="heart-song-btn" class="heart-song-btn hidden" title="Play I Love You ♥">
+        <span>💗</span>
+    </button>
+
+    <!-- Before You Leave Button & Final Overlay -->
+    <div class="before-leave-container">
+        <button id="before-you-leave-btn" class="before-you-leave-btn">Before you leave...</button>
+    </div>
+
+    <div id="final-message-overlay" class="final-message-overlay hidden">
+        <div class="final-overlay-content">
+            <p id="final-msg-line-1" class="staged-final-text">Sampurna, thank you for being the most beautiful chapter
+                of my life.</p>
+            <p id="final-msg-line-2" class="staged-final-text">I'm lucky you exist.</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECRET ROMANTIC OVERLAY ==================== -->
+    <div id="romantic-overlay" class="romantic-page" style="display:none; opacity:0">
+        <canvas id="romantic-particles" class="romantic-canvas"></canvas>
+        <button id="romantic-close" class="romantic-close-btn" aria-label="Close">✕</button>
+        <div class="romantic-body">
+            <div class="romantic-heart" id="romantic-heart">❤️</div>
+            <div class="romantic-msg" id="romantic-message">
+                <p class="romantic-name">Sampurna,</p>
+                <p class="romantic-text">Every moment with you feels like a dream<br>I never want to wake from.</p>
+            </div>
+            <p class="romantic-extra" id="romantic-extra" style="display:none; opacity:0">This page exists only for you.
+            </p>
+            <p class="romantic-sig-line" id="romantic-sig" style="display:none; opacity:0">— Subhajit ❤️</p>
+        </div>
+    </div>
+
+    <!-- ==================== MEMORY TIME CAPSULE ==================== -->
+    <div id="tc-overlay" style="display:none;opacity:0">
+        <canvas id="tc-canvas"></canvas>
+        <button id="tc-close" aria-label="Close">✕</button>
+
+        <!-- Clock ring -->
+        <div id="tc-clock">
+            <svg viewBox="0 0 100 100" class="tc-ring-svg">
+                <circle cx="50" cy="50" r="45" class="tc-ring-track" />
+                <circle cx="50" cy="50" r="45" class="tc-ring-fill" id="tc-ring-fill" />
+                <text x="50" y="55" class="tc-clock-text">⏱</text>
+            </svg>
+        </div>
+
+        <!-- Sequence messages -->
+        <div id="tc-msg1" class="tc-msg" style="display:none;opacity:0">Every second with you became a memory.</div>
+
+        <!-- Slideshow -->
+        <div id="tc-slideshow" style="display:none;opacity:0">
+            <div class="tc-slide-frame">
+                <img id="tc-slide-img" src="" alt="Memory">
+                <div class="tc-slide-glow"></div>
+            </div>
+            <div class="tc-slide-dots" id="tc-slide-dots"></div>
+        </div>
+
+        <div id="tc-msg2" class="tc-msg tc-msg-lg" style="display:none;opacity:0">Our story is my favorite memory.</div>
+        <div id="tc-msg3" class="tc-msg tc-names" style="display:none;opacity:0">Sampurna ❤️ Subhajit</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
